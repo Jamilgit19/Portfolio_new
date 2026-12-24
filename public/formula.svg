@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 150">
+ <defs>
+ <linearGradient id="paint" x2="0" y2="1">
+  <stop stop-color="#ff8670"/><stop offset=".09" stop-color="#ff2820"/><stop offset=".45" stop-color="#eb040b"/><stop offset=".82" stop-color="#a5000b"/><stop offset="1" stop-color="#420409"/>
+ </linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#50575d"/><stop offset=".4" stop-color="#191c21"/><stop offset="1" stop-color="#050608"/></linearGradient>
+ <radialGradient id="rubber"><stop stop-color="#000"/><stop offset=".74" stop-color="#06070b"/><stop offset=".9" stop-color="#202126"/><stop offset="1" stop-color="#07080a"/></radialGradient>
+ <radialGradient id="hub"><stop stop-color="#eee"/><stop offset=".2" stop-color="#555"/><stop offset=".35" stop-color="#151619"/><stop offset=".9" stop-color="#34373c"/><stop offset="1" stop-color="#050608"/></radialGradient>
+ <g id="wheel">
+ <circle r="50" fill="url(#rubber)" stroke="#46474b" stroke-width="1.3"/>
+ <circle r="42" fill="none" stroke="#ffcb38" stroke-width="2.8" stroke-dasharray="56 5 12 6 48 5"/>
+ <circle r="34" fill="url(#hub)" stroke="#747882" stroke-width="2"/>
+ <circle r="29" stroke="#08090b" stroke-width="7" fill="none" stroke-dasharray="3 2"/>
+ <circle r="18" stroke="#686c74" stroke-width="2" fill="none"/>
+ <circle r="7" fill="#bd0d12" stroke="#aaaaac" stroke-width="2"/>
+ </g>
+ </defs>
+ <ellipse cx="321" cy="140" rx="303" ry="7" fill="#000" opacity=".52"/>
+ <!-- Rear wing, suspension and floor -->
+ <path d="M7 22H82L77 33H46L60 80H29L18 48Z" fill="url(#floor)" stroke="#111"/>
+ <path d="M6 18L64 23 53 59 25 64Z" fill="url(#paint)"/>
+ <path d="M29 82L118 88 234 64 295 90 427 83 506 91 552 121 439 114 333 126 90 119 26 99Z" fill="#090a0e"/>
+ <path d="M35 100L172 116 396 115 404 130 116 130 53 117Z" fill="url(#floor)"/>
+ <path d="M434 80L510 100 410 114M505 96L577 111" stroke="#151519" stroke-width="9" fill="none"/>
+ <!-- Driver, visor and halo -->
+ <path d="M300 63V45A19 19 0 1 1 338 45V65" fill="#ffca37"/>
+ <path d="M312 36H338L340 47 316 46Z" fill="#091421"/>
+ <path d="M312 37L335 38" stroke="#b8eafa" stroke-width="2"/>
+ <path d="M282 55L308 34Q353 30 364 38L378 65" stroke="#101116" stroke-width="7" fill="none"/>
+ <path d="M288 48L311 33H354" stroke="#ff4039" stroke-width="3" fill="none"/>
+ <!-- Continuous scarlet carbon shell -->
+ <path d="M71 85Q129 65 163 44L238 12 250 5H267L285 50 331 60 394 58 460 68 592 109 597 123 564 121 448 97 414 103 387 121 136 121Z" fill="url(#paint)" stroke="#6d050c" stroke-width="2"/>
+ <path d="M234 17L257 11H267L269 25H239Z" fill="#18090d"/>
+ <path d="M144 66Q216 40 278 48L304 63 188 77Z" fill="#ff2b21"/>
+ <path d="M159 70L225 57 263 59 190 72Z" fill="#fff"/>
+ <path d="M151 118Q242 112 266 83L316 78 294 119Z" fill="url(#floor)"/>
+ <path d="M197 87Q278 49 344 70L369 83 349 110 315 122H197Q254 101 197 87Z" fill="url(#paint)"/>
+ <path d="M272 66L337 69 321 78H261Z" fill="#2d0205"/>
+ <path d="M384 65Q471 69 562 104L433 79Z" fill="#ff7361"/>
+ <path d="M353 91L371 61H397L375 115 322 121Z" fill="#faf9ef"/>
+ <path d="M384 117L438 94 392 95Z" fill="#111"/>
+ <path d="M331 57L344 46 358 47 357 53H345L340 59Z" fill="#090b10"/>
+ <!-- MJ monogram -->
+ <path fill="white" transform="translate(229 81) scale(.89 .72)" d="M0 38 10 2H26L30 20 45 2H61L51 38H38L44 17 26 38H22L18 17 12 38ZM66 2H93L85 29Q82 38 74 38H55L58 27H71L75 13H63Z"/>
+ <path d="M137 123H397" stroke="#f93228" stroke-width="4"/>
+ <path d="M537 119L612 111 625 131 540 132Z" fill="url(#floor)"/>
+ <path d="M541 101L582 112 623 113 618 125H560Z" fill="url(#paint)"/>
+ <path d="M559 118H619" stroke="#fce6cb" stroke-width="3"/>
+ <use href="#wheel" x="103" y="90"/><use href="#wheel" x="501" y="90"/>
+</svg>
