@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import { outline } from "./profile";
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -6,30 +6,45 @@ export const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function useScene(ref, setup) {
   useEffect(() => {
     const el = ref.current;
-    const lowPower = matchMedia("(max-width:760px), (pointer:coarse)").matches;
+    const lowPower = matchMedia(
+      "(max-width:760px), (pointer:coarse), (prefers-reduced-motion: reduce)",
+    );
     const { frame, dispose } = setup(el);
+    const panel = el.closest("section,footer");
     let raf,
+      visible = false,
       previous = -100;
     function loop(t) {
-      if (t - previous > (el.classList.contains("lines") ? 55 : 30)) {
+      if (
+        t - previous > (el.classList.contains("lines") ? 55 : 30) ||
+        lowPower.matches
+      ) {
         previous = t;
         frame(t);
       }
-      if (!reduced && !lowPower) raf = requestAnimationFrame(loop);
+      if (!lowPower.matches) raf = requestAnimationFrame(loop);
     }
-    function resize() {
-      if (lowPower || reduced) frame(performance.now());
-    }
-    addEventListener("resize", resize);
-    const observer = new IntersectionObserver(([entry]) => {
+    function refresh() {
       cancelAnimationFrame(raf);
-      if (entry.isIntersecting) raf = requestAnimationFrame(loop);
+      if (visible && !panel.classList.contains("covered"))
+        raf = requestAnimationFrame(loop);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
     });
+    const cover = new MutationObserver(refresh);
+    const size = new ResizeObserver(refresh);
+    cover.observe(panel, { attributes: true, attributeFilter: ["class"] });
+    size.observe(el);
     observer.observe(el);
+    lowPower.addEventListener("change", refresh);
     return () => {
       cancelAnimationFrame(raf);
       observer.disconnect();
-      removeEventListener("resize", resize);
+      size.disconnect();
+      cover.disconnect();
+      lowPower.removeEventListener("change", refresh);
       dispose?.();
     };
   }, []);
@@ -74,10 +89,20 @@ export function Contours() {
   return <canvas ref={ref} className="lines" aria-hidden="true" />;
 }
 
+const compactScreen = matchMedia("(max-width:760px)");
+const stillScreen = matchMedia(
+  "(prefers-reduced-motion: reduce), (pointer: coarse)",
+);
+function subscribe(change) {
+  const screens = [compactScreen, stillScreen];
+  screens.forEach((q) => q.addEventListener("change", change));
+  return () => screens.forEach((q) => q.removeEventListener("change", change));
+}
 export function Portrait() {
-  const compact = matchMedia("(max-width:760px)").matches;
+  const compact = useSyncExternalStore(subscribe, () => compactScreen.matches);
+  const still = useSyncExternalStore(subscribe, () => stillScreen.matches);
   const src = compact ? "./jamil-small.webp" : "./jamil.webp";
-  if (compact || reduced || matchMedia("(pointer: coarse)").matches)
+  if (compact || still)
     return (
       <svg
         className="portrait still"
@@ -236,58 +261,4 @@ function InteractivePortrait({ src }) {
       className="portrait"
     />
   );
-}
-
-export function useScroll() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("visible");
-            if (!reduced)
-              e.target.querySelector("animateMotion")?.beginElement?.();
-            observer.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.08 },
-    );
-    document
-      .querySelectorAll(".reveal,.map")
-      .forEach((el) => observer.observe(el));
-    const home = document.querySelector("#home"),
-      skills = document.querySelector("#skills"),
-      history = document.querySelector("#experience");
-    const clamp = (x) => Math.min(1, Math.max(0, x));
-    let id;
-    function update() {
-      id = 0;
-      for (const [layer, next] of [
-        [home, skills],
-        [skills, history],
-      ]) {
-        const p = clamp(1 - next.getBoundingClientRect().top / innerHeight);
-        layer.style.setProperty("--cover", p);
-      }
-      const r = history.getBoundingClientRect();
-      history.style.setProperty(
-        "--read",
-        clamp((innerHeight * 0.6 - r.top) / r.height),
-      );
-    }
-    function schedule() {
-      if (!id) id = requestAnimationFrame(update);
-    }
-    if (!reduced) {
-      update();
-      addEventListener("scroll", schedule);
-      addEventListener("resize", schedule);
-    }
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(id);
-      removeEventListener("scroll", schedule);
-      removeEventListener("resize", schedule);
-    };
-  }, []);
 }

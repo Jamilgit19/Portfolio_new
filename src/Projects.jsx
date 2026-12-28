@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Flag, Heading } from "./Transitions";
 import { projects } from "./profile";
 function Payroll() {
   const [admin, set] = useState(true);
@@ -92,10 +93,9 @@ export default function Projects({ index, select, discuss }) {
     Example = [Payroll, News, Shop][index];
   return (
     <section id="projects" className="pad">
+      <Flag dark />
       <div className="eyebrow">Development / Machine learning</div>
-      <h2 className="reveal">
-        Selected work<b>.</b>
-      </h2>
+      <Heading>Selected work</Heading>
       <div className="tabs">
         {projects.map((p, i) => (
           <button
@@ -107,25 +107,27 @@ export default function Projects({ index, select, discuss }) {
           </button>
         ))}
       </div>
-      <div className="two case" key={index}>
-        <div className="product">
-          <div className="caption">
-            <i />
-            Interactive example · Sample data
+      <div className="project-stage">
+        <div className="two case" key={index}>
+          <div className="product">
+            <div className="caption">
+              <i />
+              Interactive example · Sample data
+            </div>
+            <Example />
           </div>
-          <Example />
-        </div>
-        <div aria-live="polite">
-          <h3>{project.title}</h3>
-          <p>{project.body}</p>
-          <div className="tech">{project.stack}</div>
-          <a
-            href="#contact"
-            className="btn"
-            onClick={() => discuss(project.title)}
-          >
-            Discuss project
-          </a>
+          <div aria-live="polite">
+            <h3>{project.title}</h3>
+            <p>{project.body}</p>
+            <div className="tech">{project.stack}</div>
+            <a
+              href="#contact"
+              className="btn"
+              onClick={() => discuss(project.title)}
+            >
+              Discuss project
+            </a>
+          </div>
         </div>
       </div>
     </section>

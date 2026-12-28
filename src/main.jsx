@@ -2,7 +2,8 @@ import RaceRibbon from "./RaceRibbon";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { contact, skills, milestones } from "./profile";
-import { Portrait, Contours, useScroll, reduced } from "./Motion";
+import { Portrait, Contours, reduced } from "./Motion";
+import { useScroll, Layer, Flag, Heading, navigateTo } from "./Transitions";
 import Projects from "./Projects";
 import "./styles.css";
 
@@ -88,7 +89,7 @@ function Nav() {
       <a href="#home" aria-label="MD Jamil home">
         <Logo />
       </a>
-      <nav>{links}</nav>
+      <nav aria-label="Primary">{links}</nav>
       <div className="actions">
         <a className="cv" target="_blank" rel="noopener" href="./resume.pdf">
           View résumé
@@ -97,7 +98,7 @@ function Nav() {
           Menu <span>☰</span>
         </button>
       </div>
-      <dialog ref={ref}>
+      <dialog ref={ref} aria-label="Navigation" data-lenis-prevent>
         <button onClick={() => ref.current.close()}>Close ×</button>
         {links}
         <Social />
@@ -179,13 +180,12 @@ function Skills() {
   ];
   return (
     <section id="skills" className="pad dark">
+      <Flag />
       <RaceRibbon />
       <div className="eyebrow">Engineering toolkit</div>
-      <h2 className="reveal">
-        Technical skills<b>.</b>
-      </h2>
+      <Heading>Technical skills</Heading>
       <div className="two">
-        <div>
+        <div className="skills-list">
           {skills.map(([name, list], i) => (
             <div className="skill" key={name}>
               <button
@@ -204,6 +204,7 @@ function Skills() {
           viewBox="0 0 550 400"
           aria-label="Skill circuit"
           onPointerMove={(e) => {
+            if (e.pointerType === "touch" || reduced) return;
             const v = e.currentTarget;
             const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(
               v.getScreenCTM().inverse(),
@@ -240,11 +241,7 @@ function Skills() {
               stroke="var(--a)"
             />
           </g>
-          <circle r="6" fill="white" opacity="0" className="runner">
-            <animateMotion begin="indefinite" dur="5s">
-              <mpath href="#lap" />
-            </animateMotion>
-          </circle>
+          <circle r="6" fill="white" opacity="0" className="runner" />
           {nodes.map(([x, y], i) => (
             <g key={i} className="node" onClick={() => set(i)}>
               <title>{skills[i][0]}</title>
@@ -278,16 +275,15 @@ function Skills() {
 function Experience() {
   return (
     <section id="experience" className="pad dark">
+      <Flag />
       <div className="eyebrow">Work & education</div>
-      <h2 className="reveal">
-        My journey<b>.</b>
-      </h2>
+      <Heading>My journey</Heading>
       <div className="history">
         <div className="rail">
           <i />
         </div>
         {milestones.map(([year, org, role, body]) => (
-          <article key={year} className="reveal">
+          <article key={year}>
             <strong aria-label={year}>
               {[...year].map((char, i) => (
                 <span aria-hidden="true" style={{ "--i": i }} key={i}>
@@ -295,7 +291,7 @@ function Experience() {
                 </span>
               ))}
             </strong>
-            <div>
+            <div className="copy">
               <div className="caption">{org}</div>
               <h3>{role}</h3>
               <p>{body}</p>
@@ -326,11 +322,7 @@ function Contact({ subject, setSubject }) {
       <div className="two">
         <div>
           <Logo />
-          <h2 className="reveal">
-            Let’s work
-            <br />
-            together<b>.</b>
-          </h2>
+          <Heading>{"Let’s work\ntogether"}</Heading>
           <a href={"mailto:" + contact.email}>{contact.email}</a>
           <br />
           <a href="tel:+8801689444242">+880 168 944 4242</a>
@@ -368,13 +360,6 @@ function Contact({ subject, setSubject }) {
   );
 }
 
-function sectionTop(el) {
-  return el.id === "home"
-    ? 0
-    : el.id === "skills"
-      ? document.getElementById("home").offsetHeight
-      : el.offsetTop;
-}
 function Tour({ select, stop }) {
   const [step, next] = useState(0),
     [paused, pause] = useState(reduced);
@@ -391,12 +376,9 @@ function Tour({ select, stop }) {
   useEffect(() => {
     if (step >= steps.length) return;
     const ribbon = steps[step] === "ribbon";
-    const el = document.getElementById(ribbon ? "skills" : steps[step]);
+
     if (step >= 4 && step <= 6) select(step - 4);
-    window.scrollTo({
-      top: sectionTop(el) - (ribbon ? innerHeight * 0.47 : 0),
-      behavior: reduced ? "instant" : "smooth",
-    });
+    navigateTo(ribbon ? "skills" : steps[step], { ribbon });
   }, [step]);
   useEffect(() => {
     if (paused || step >= steps.length) return;
@@ -452,10 +434,7 @@ function App() {
       if (!el) return;
       e.preventDefault();
       history.replaceState(null, "", target.hash);
-      window.scrollTo({
-        top: sectionTop(el),
-        behavior: reduced ? "instant" : "smooth",
-      });
+      navigateTo(el.id);
       el.focus({ preventScroll: true });
     }
     document.addEventListener("click", navigate);
@@ -464,12 +443,7 @@ function App() {
       .forEach((el) => (el.tabIndex = -1));
     if (location.hash === "#race") {
       const start = setTimeout(
-        () =>
-          window.scrollTo({
-            top:
-              document.getElementById("home").offsetHeight - innerHeight * 0.47,
-            behavior: reduced ? "instant" : "smooth",
-          }),
+        () => navigateTo("skills", { ribbon: true }),
         1600,
       );
       return () => {
@@ -480,16 +454,22 @@ function App() {
     if (location.hash && !tour)
       requestAnimationFrame(() => {
         const el = document.getElementById(location.hash.slice(1));
-        if (el) window.scrollTo(0, sectionTop(el));
+        if (el) navigateTo(el.id, { instant: true });
       });
     return () => document.removeEventListener("click", navigate);
   }, []);
   return (
     <>
       <main>
-        <Hero play={() => setTour(true)} />
-        <Skills />
-        <Experience />
+        <div className="stack">
+          <Layer id="home">
+            <Hero play={() => setTour(true)} />
+          </Layer>
+          <Layer id="skills">
+            <Skills />
+          </Layer>
+          <Experience />
+        </div>
         <Projects
           index={index}
           select={select}
