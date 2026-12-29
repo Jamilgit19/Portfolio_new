@@ -1574,3 +1574,19 @@ dialog {
     transform: none;
   }
 }
+
+/* Keep the sheet painted behind its opaque successor on reverse swipes. */
+@media (max-width: 680px), (pointer: coarse) {
+  .stack #home,
+  .stack #skills,
+  .stack #experience {
+    min-height: var(--panel-vh, 100svh);
+  }
+  .stack .pin > section.covered {
+    visibility: visible;
+    pointer-events: none;
+  }
+  .stack .pin > section::before {
+    will-change: opacity;
+  }
+}

@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const mobile = matchMedia("(max-width: 680px), (pointer: coarse)");
 const clamp = (x) => Math.min(1, Math.max(0, x));
 let scroller;
 
@@ -87,8 +88,8 @@ function entrances() {
   const active = new Set();
   function play(el, frames, delay) {
     const a = el.animate(frames, {
-      duration: (frames.length - 1) * 10,
-      delay,
+      duration: (frames.length - 1) * (mobile.matches ? 5 : 10),
+      delay: mobile.matches ? Math.min(90, delay * 0.3) : delay,
       fill: "backwards",
     });
     active.add(a);
@@ -140,10 +141,10 @@ function entrances() {
     }
   }
   const observer = new IntersectionObserver(reveal, {
-    rootMargin: "0px 0px -8% 0px",
+    rootMargin: mobile.matches ? "0px 0px 12% 0px" : "0px 0px -8% 0px",
   });
   const rows = new IntersectionObserver(reveal, {
-    rootMargin: "0px 0px -25% 0px",
+    rootMargin: mobile.matches ? "0px 0px 12% 0px" : "0px 0px -25% 0px",
   });
   const bottom = new IntersectionObserver(reveal);
   bottom.observe(document.querySelector(".end"));
@@ -184,8 +185,12 @@ function wipe(canvas) {
     previous = -1;
   function resize() {
     const dpr = Math.min(devicePixelRatio, 2);
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
+    const width = canvas.clientWidth,
+      height = canvas.clientHeight;
+    if (w === width && h === height && canvas.width === Math.round(width * dpr))
+      return;
+    w = width;
+    h = height;
     cell = innerWidth < 640 ? 15 : 24;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -310,6 +315,20 @@ function startMotion() {
   const flags = [...document.querySelectorAll(".flag-wipe")].map(wipe);
   const history = document.querySelector(".history");
   const covers = [];
+  const stack = document.querySelector(".stack");
+  let viewportWidth = 0,
+    viewportHeight = 0;
+  // Keep touch scrolling independent of the browser toolbar and keyboard.
+  // A width change (including rotation) starts a new layout.
+  function measureViewport() {
+    if (!mobile.matches || innerWidth !== viewportWidth || !viewportHeight) {
+      viewportWidth = innerWidth;
+      viewportHeight = innerHeight || 1;
+      if (mobile.matches)
+        stack.style.setProperty("--panel-vh", viewportHeight + "px");
+      else stack.style.removeProperty("--panel-vh");
+    }
+  }
   const rows = [...history.querySelectorAll("article")];
   let dirty = true,
     raf;
@@ -317,17 +336,20 @@ function startMotion() {
     dirty = true;
   };
   function resize() {
+    measureViewport();
     // Let a tall panel scroll to its last line before fixing its bottom edge.
-    const tops = layers.map((el) => Math.min(0, innerHeight - el.offsetHeight));
+    const tops = layers.map((el) =>
+      Math.min(0, viewportHeight - el.getBoundingClientRect().height),
+    );
     layers.forEach((el, i) => (el.style.top = tops[i] + "px"));
     flags.forEach((f) => f.resize());
     covers.length = 0;
-    invalidate();
+    render();
   }
   function render() {
     dirty = false;
-    const vh = innerHeight || 1,
-      phone = innerWidth < 640;
+    const vh = viewportHeight,
+      phone = mobile.matches;
     const progress = anchors.map((el) => {
       const top = el.getBoundingClientRect().top;
       return top <= 0.5 ? 1 : clamp(1 - top / vh);
@@ -374,6 +396,7 @@ function startMotion() {
   return () => {
     cancelAnimationFrame(raf);
     observer.disconnect();
+    stack.style.removeProperty("--panel-vh");
     stopEntrances();
     lap.dispose();
     lenis.destroy();
