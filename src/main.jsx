@@ -1,7 +1,7 @@
 import RaceRibbon from "./RaceRibbon";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { contact, skills, milestones } from "./profile";
+import { contact, skills, milestones, projects } from "./profile";
 import { Portrait, Contours, reduced } from "./Motion";
 import { useScroll, Layer, Flag, Heading, navigateTo } from "./Transitions";
 import Projects from "./Projects";
@@ -368,16 +368,14 @@ function Tour({ select, stop }) {
     "ribbon",
     "skills",
     "experience",
-    "projects",
-    "projects",
-    "projects",
+    ...projects.map((item) => "work-" + item.id),
     "contact",
   ];
   useEffect(() => {
     if (step >= steps.length) return;
     const ribbon = steps[step] === "ribbon";
 
-    if (step >= 4 && step <= 6) select(step - 4);
+    select(steps[step].startsWith("work-") ? steps[step] : null);
     navigateTo(ribbon ? "skills" : steps[step], { ribbon });
   }, [step]);
   useEffect(() => {
@@ -421,7 +419,7 @@ function Tour({ select, stop }) {
   );
 }
 function App() {
-  const [index, select] = useState(0),
+  const [featured, select] = useState(null),
     [subject, setSubject] = useState(""),
     [tour, setTour] = useState(location.hash === "#tour");
   const last = useRef("");
@@ -471,8 +469,7 @@ function App() {
           <Experience />
         </div>
         <Projects
-          index={index}
-          select={select}
+          featured={tour ? featured : null}
           discuss={(title) => {
             if (!subject || subject === last.current) {
               setSubject(title);
@@ -487,6 +484,7 @@ function App() {
           select={select}
           stop={() => {
             setTour(false);
+            select(null);
             if (location.hash === "#tour")
               history.replaceState(null, "", location.pathname);
           }}

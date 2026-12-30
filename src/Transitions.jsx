@@ -12,10 +12,15 @@ export function navigateTo(id, { ribbon = false, instant = false } = {}) {
   const section = document.getElementById(id);
   if (!section) return;
   const anchor = document.querySelector('[data-start="' + id + '"]') || section;
+  const card = section.classList.contains("work-card");
   const y =
     anchor.getBoundingClientRect().top +
     scrollY -
-    (ribbon ? innerHeight * 0.69 : 0);
+    (ribbon
+      ? innerHeight * 0.69
+      : card
+        ? Math.max(0, (innerHeight - section.offsetHeight) / 2)
+        : 0);
   if (scroller) {
     scroller.scrollTo(y, {
       immediate: instant,
@@ -135,7 +140,7 @@ function entrances() {
         );
         rise(el.querySelector(".copy"), 220, 12, 110, 26);
         el.classList.add("arrived");
-      } else if (el.matches(".skills-list,.tabs,form")) {
+      } else if (el.matches(".skills-list,form")) {
         [...el.children].forEach((item, i) => rise(item, 80 + i * 85, 14));
       } else rise(el, 0, 18, 150);
     }
@@ -150,7 +155,7 @@ function entrances() {
   bottom.observe(document.querySelector(".end"));
   document
     .querySelectorAll(
-      ".headline,.pad > .eyebrow,.skills-list,.tabs,.project-stage,form,footer .social",
+      ".headline,.pad > .eyebrow,.skills-list,form,footer .social",
     )
     .forEach((el) => {
       el.classList.add("waiting");

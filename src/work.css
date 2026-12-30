@@ -1,0 +1,255 @@
+#projects {
+  background: var(--paper);
+  padding-block: clamp(74px, 8vw, 150px);
+}
+#projects > .flag-wipe {
+  z-index: 0;
+}
+.work-head,
+.work-grid,
+#projects > .eyebrow {
+  position: relative;
+}
+.work-head,
+.work-info,
+.work-actions,
+.work-bar,
+.work-links,
+.motion-switch,
+.work-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.work-head {
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 22px 0 clamp(30px, 3.6vw, 68px);
+  align-items: flex-end;
+}
+.work-head h2 {
+  margin: 0;
+}
+.motion-switch {
+  font-size: 14px;
+  font-weight: 700;
+  gap: 10px;
+  min-height: 44px;
+  border: 1px solid #bcc6cb;
+  padding: 0 17px;
+  border-radius: 32px;
+}
+.motion-switch svg {
+  font-size: 14px;
+  color: #007580;
+}
+.motion-switch:hover {
+  background: #e1f9fc;
+  color: #03181d;
+}
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.65vw, 36px);
+  isolation: isolate;
+}
+.work-card {
+  background: #101419;
+  color: white;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px #0d162316;
+  position: relative;
+  min-width: 0;
+  transition:
+    transform 0.34s cubic-bezier(0.2, 0.75, 0.25, 1),
+    box-shadow 0.34s;
+}
+.work-screen,
+.work-screen video,
+.work-modal video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  background: #141a20;
+  object-fit: cover;
+}
+.work-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  cursor: zoom-in;
+}
+.work-expand {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: #080c12c7;
+  color: white;
+  border-radius: 50%;
+  height: 30px;
+  width: 30px;
+  transition: background 0.2s;
+}
+.work-info {
+  padding: 13px clamp(12px, 1.15vw, 22px);
+  gap: 5px;
+  flex-wrap: wrap;
+  min-height: 80px;
+}
+.work-info h3 {
+  font:
+    700 clamp(18px, 1.46vw, 29px)/1.15 Space,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.work-type {
+  font-size: 12px;
+  color: #b8c5cb;
+  margin-top: 4px;
+}
+.work-links {
+  gap: 13px;
+}
+.work-links a,
+.work-actions > a {
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 44px;
+  gap: 4px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.work-links a + a,
+.work-actions > a,
+.work-links a:hover,
+.work-actions > a:hover {
+  color: var(--a);
+}
+.work-links a:hover,
+.work-actions > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.work-card.is-active {
+  z-index: 4;
+  box-shadow:
+    0 18px 42px #08161f40,
+    0 0 0 2px var(--a);
+}
+.work-card.is-active .work-expand {
+  color: #08121a;
+  background: var(--a);
+}
+@media (hover: hover) and (min-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .work-card.is-active {
+    transform: scale(1.085);
+  }
+  .work-expand {
+    opacity: 0;
+  }
+  .work-card.is-active .work-expand {
+    opacity: 1;
+  }
+}
+@media (max-width: 1130px) {
+  .work-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 735px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+  .work-head {
+    gap: 16px;
+  }
+  .work-info {
+    padding: 12px 15px;
+  }
+  .work-info h3 {
+    font-size: 21px;
+  }
+  .work-type {
+    font-size: 12px;
+  }
+  .work-links {
+    gap: 14px;
+  }
+}
+@media (max-width: 390px) {
+  .work-info {
+    padding: 12px;
+  }
+  .work-info h3 {
+    font-size: 17px;
+  }
+  .work-type {
+    font-size: 11px;
+  }
+  .work-links {
+    gap: 10px;
+  }
+  .work-links a {
+    font-size: 12px;
+  }
+}
+.work-modal {
+  padding: 0;
+  width: min(920px, 94vw);
+  max-height: 92dvh;
+  border-radius: 16px;
+  margin: auto;
+  background: #101419;
+  overscroll-behavior: contain;
+}
+.work-modal::backdrop {
+  background: #03070cda;
+}
+.work-bar,
+.work-summary {
+  padding: 12px clamp(14px, 2.5vw, 30px);
+}
+.work-bar button {
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  width: 44px;
+  height: 44px;
+  background: #252c32;
+  border-radius: 50%;
+  line-height: 1;
+}
+.work-summary p {
+  font-size: 16px;
+  max-width: 70ch;
+  color: #d4dde1;
+  margin: 5px 0 10px;
+}
+.work-actions {
+  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+}
+.work-actions > a {
+  display: flex;
+  align-items: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-card,
+  .work-expand {
+    transition: none;
+  }
+}
+
+.work-actions > a {
+  gap: 5px;
+}
+#projects .work-modal {
+  max-height: 90vh;
+  max-height: 90dvh;
+}

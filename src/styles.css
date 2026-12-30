@@ -109,9 +109,6 @@ nav,
 .eyebrow,
 .end,
 .skill button,
-.line,
-.toolbar,
-.tabs,
 .tour {
   display: flex;
   align-items: center;
@@ -123,9 +120,7 @@ header,
 .eyebrow,
 .end,
 .btn,
-.tabs,
 .social,
-.tech,
 .tour {
   font-weight: 700;
   text-transform: uppercase;
@@ -535,77 +530,6 @@ article p {
   top: 100%;
   transform: rotate(calc(1800deg * var(--read, 0)));
 }
-.tabs {
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 44px;
-}
-.tabs button {
-  text-transform: uppercase;
-  flex: 1;
-  padding: 16px 4px;
-  border-bottom: 4px solid transparent;
-}
-.tabs [aria-pressed="true"] {
-  background: var(--ink);
-  color: white;
-  border-color: var(--a);
-}
-.product {
-  background:
-    radial-gradient(#354044 1px, transparent 1px) 0 0/16px 16px,
-    #10151a;
-  color: white;
-  padding: 3vw;
-  min-height: 340px;
-  clip-path: polygon(0 0, 100% 0, 100% 91%, 94% 100%, 0 100%);
-}
-.product .caption {
-  color: #c3d4df;
-  margin-bottom: 30px;
-}
-.product button {
-  background: var(--a);
-  color: black;
-  font-weight: bold;
-  padding: 9px 14px;
-  font-size: 14px;
-}
-.product button:disabled {
-  opacity: 0.6;
-}
-.product button:hover {
-  background: white;
-}
-.product p {
-  color: var(--a);
-  font-size: 14px;
-}
-.toolbar {
-  font-size: 18px;
-  font-weight: 700;
-  gap: 10px;
-  margin-bottom: 15px;
-}
-.line {
-  padding: 11px 0;
-  border-top: 1px solid var(--rule);
-}
-.tokens {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.tokens span {
-  background: #263840;
-  padding: 4px 10px;
-}
-.tech {
-  color: #00626b;
-  margin-bottom: 30px;
-}
-.case {
-  animation: rise 0.6s;
-}
 footer.pad {
   border: 14px solid var(--a);
   padding-bottom: 28px;
@@ -775,9 +699,6 @@ form p {
   .pad {
     padding: 80px var(--g);
   }
-  .product {
-    padding: 34px;
-  }
   footer .two {
     grid-template-columns: 1fr 1fr;
   }
@@ -858,20 +779,6 @@ form p {
   footer.pad {
     border-width: 7px;
   }
-  .tabs {
-    font-size: 12px;
-    letter-spacing: 0;
-  }
-  .product {
-    padding: 22px 16px;
-  }
-  .product button {
-    padding: 10px;
-    font-size: 13px;
-  }
-  .toolbar {
-    font-size: 16px;
-  }
   .rail {
     left: 8px;
   }
@@ -905,9 +812,6 @@ form p {
   }
   .identity .btn {
     padding: 13px 12px;
-  }
-  .tabs button {
-    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1437,7 +1341,7 @@ dialog {
     z-index: 0;
     height: 27svh;
   }
-  .pad > :is(.eyebrow, .headline, .two, .history, .tabs, .project-stage) {
+  .pad > :is(.eyebrow, .headline, .two, .history) {
     position: relative;
   }
   .pad > .eyebrow,
@@ -1454,9 +1358,6 @@ dialog {
   .end {
     gap: 10px;
     flex-wrap: wrap;
-  }
-  .tabs button {
-    align-self: stretch;
   }
   .hero-actions {
     gap: clamp(10px, 4vw, 20px);
@@ -1485,12 +1386,6 @@ dialog {
   }
   .tour progress {
     width: 50px;
-  }
-  .toolbar {
-    flex-wrap: wrap;
-  }
-  .product .line {
-    font-size: 14px;
   }
   header .menu {
     margin-left: 10px;

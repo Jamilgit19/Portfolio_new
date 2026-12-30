@@ -20,7 +20,7 @@ The built site is in dist. Serve it over HTTP. For Vercel use the Vite preset, t
 - src/profile.js contains contacts, skills, education, work history, project descriptions and the photo outline.
 - src/Motion.jsx draws the portrait mask, scan and pointer trail, contour fields and responsive canvas lifecycle.
 - src/Transitions.jsx coordinates Lenis wheel scrolling, native touch scrolling, sticky panels, checkerboard wipes, staggered text, timeline progress and the six-second circuit lap.
-- src/Projects.jsx contains three small illustrative interactions using local sample data. The classification example illustrates preprocessing only. No trained model or external service runs here.
+- src/Projects.jsx contains the six-project gallery. Each project in src/profile.js uses a matching eight-second muted MP4 and JPG poster in public/work. Only the live field enables a live site link. The Space Shooter teaser is an illustration.
 - src/styles.css controls layout, typography, animation and reduced motion.
 - public contains the fonts, licenses, portrait and résumé. For a different pose update the silhouette in profile.js. Coordinates use a 540 by 675 reference frame.
 
@@ -44,5 +44,5 @@ The one-year browser cache applies only to hashed files under assets. If replaci
 - Open the home page and scroll to Skills. The car crosses once. Reverse to the top to rearm it. Advance slowly to see the checkerboard dissolve.
 - At widths under 640px, the outgoing panel only darkens. Wider layouts scale to 90% and darken up to 55%. Taller panels reach their last line before they pin.
 - Expand Machine learning and continue to Experience. The year digits rise separately, and the marker follows the timeline to its last entry.
-- Switch project tabs, open Discuss project, and check the subject in Contact. Back to top returns to the first panel.
+- Open a project preview, choose Discuss project, and check the subject in Contact. Back to top returns to the first panel.
 - Enable reduced motion to use native scrolling with static, immediately visible content. Use #tour for the guided tour or #race for the first transition.
